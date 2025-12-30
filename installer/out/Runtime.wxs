@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Fragment>
+        <DirectoryRef Id="RUNTIMEFOLDER">
+            <Component Id="cmpE942682DC2F6A07A37707D0A31642FF8" Guid="5000C0CC-8F57-4286-A6DE-A150B61D4FCB">
+                <File Id="filC7EDE3C2D55BAAD5DE2141D1ECDADEC7" KeyPath="yes" Source="$(var.RuntimeRoot)\.keep" />
+            </Component>
+        </DirectoryRef>
+    </Fragment>
+    <Fragment>
+        <ComponentGroup Id="cgRuntimeFiles">
+            <ComponentRef Id="cmpE942682DC2F6A07A37707D0A31642FF8" />
+        </ComponentGroup>
+    </Fragment>
+</Wix>

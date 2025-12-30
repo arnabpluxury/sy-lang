@@ -1,0 +1,5 @@
+{
+  "name": "@sy/web",
+  "version": "1.0.0",
+  "exports": ["Layout", "Card", "Button", "Text", "Link", "Code", "Badge"]
+}

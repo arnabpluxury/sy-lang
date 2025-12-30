@@ -1,0 +1,5 @@
+{
+  "name": "@sy/http",
+  "version": "1.0.0",
+  "exports": ["json", "text", "html"]
+}

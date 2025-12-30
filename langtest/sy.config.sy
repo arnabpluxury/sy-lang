@@ -1,0 +1,4 @@
+app:
+  name: "langtest";
+  port: 3000;
+  tailwind: on;

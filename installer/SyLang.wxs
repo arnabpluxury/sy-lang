@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Sy-Lang" Language="1033" Version="2.0.0" Manufacturer="Sy-Lang" UpgradeCode="{6D5B6F0E-5B8C-4D7A-9E2F-7F55E6F0E1C4}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Sy-Lang is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <UIRef Id="WixUI_InstallDir" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="Sy-Lang">
+          <Directory Id="LIBFOLDER" Name="lib" />
+          <Directory Id="RUNTIMEFOLDER" Name="runtime" />
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="cmpSyExe" Guid="{B4D90C92-6A7F-4E3E-9A97-9C1C5D9B83A5}">
+        <File Id="filSyExe" Source="$(var.RepoRoot)\target\release\sy.exe" KeyPath="yes" />
+      </Component>
+
+      <Component Id="cmpSycExe" Guid="{DAB76D44-80D7-4DFB-9E4C-7C0C2C3D3B34}">
+        <File Id="filSycExe" Source="$(var.RepoRoot)\target\release\syc.exe" KeyPath="yes" />
+      </Component>
+
+      <Component Id="cmpSyrtExe" Guid="{7A0C28D2-12A8-4B8A-9D0C-5E97B1E9B9AD}">
+        <File Id="filSyrtExe" Source="$(var.RepoRoot)\target\release\syrt.exe" KeyPath="yes" />
+      </Component>
+
+      <Component Id="cmpPath" Guid="{D2F2F15D-6A93-4B8D-9E8A-4D5B29C15A5B}">
+        <Environment Id="envPath" Name="PATH" Value="[INSTALLFOLDER]" Permanent="no" Part="last" Action="set" System="yes" />
+        <Environment Id="envSyHome" Name="SY_LANG_HOME" Value="[INSTALLFOLDER]" Permanent="no" Part="all" Action="set" System="yes" />
+        <RegistryValue Root="HKLM" Key="Software\Sy-Lang" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      </Component>
+
+      <Component Id="cmpAppPaths" Guid="{B673B6F2-0B84-4D5F-9E46-B4A05D7B2E1C}">
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\sy.exe" Type="string" Value="[INSTALLFOLDER]sy.exe" KeyPath="yes" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\sy.exe" Name="Path" Type="string" Value="[INSTALLFOLDER]" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\syc.exe" Type="string" Value="[INSTALLFOLDER]syc.exe" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\syc.exe" Name="Path" Type="string" Value="[INSTALLFOLDER]" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\syrt.exe" Type="string" Value="[INSTALLFOLDER]syrt.exe" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\syrt.exe" Name="Path" Type="string" Value="[INSTALLFOLDER]" />
+      </Component>
+
+      <Component Id="cmpFileAssoc" Guid="{1D2F1DE7-1F19-4B62-8A49-3BE11E0E3A6E}">
+        <RegistryValue Root="HKCR" Key=".sy" Type="string" Value="SyLang.Source" KeyPath="yes" />
+        <RegistryValue Root="HKCR" Key=".syv" Type="string" Value="SyLang.Source" />
+        <RegistryValue Root="HKCR" Key=".sya" Type="string" Value="SyLang.Source" />
+        <RegistryValue Root="HKCR" Key=".sys" Type="string" Value="SyLang.Source" />
+
+        <RegistryValue Root="HKCR" Key="SyLang.Source" Type="string" Value="Sy Source File" />
+        <RegistryValue Root="HKCR" Key="SyLang.Source\DefaultIcon" Type="string" Value="[INSTALLFOLDER]sy.exe,0" />
+        <RegistryValue Root="HKCR" Key="SyLang.Source\shell\open\command" Type="string" Value="&quot;[INSTALLFOLDER]sy.exe&quot; open &quot;%1&quot;" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="RUNTIMEFOLDER">
+      <Component Id="cmpRuntime" Guid="{7B9C0A12-3F4B-4C9A-9C0A-127B9C0A1234}">
+        <CreateFolder />
+        <RegistryValue Root="HKLM" Key="Software\Sy-Lang" Name="RuntimeDir" Type="string" Value="[RUNTIMEFOLDER]" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="MainFeature" Title="Sy-Lang" Level="1">
+      <ComponentRef Id="cmpSyExe" />
+      <ComponentRef Id="cmpSycExe" />
+      <ComponentRef Id="cmpSyrtExe" />
+      <ComponentRef Id="cmpPath" />
+      <ComponentRef Id="cmpAppPaths" />
+      <ComponentRef Id="cmpFileAssoc" />
+      <ComponentGroupRef Id="cgStdlib" />
+      <ComponentGroupRef Id="cgRuntimeFiles" />
+      <ComponentRef Id="cmpRuntime" />
+    </Feature>
+  </Product>
+</Wix>

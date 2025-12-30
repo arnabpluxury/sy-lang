@@ -1,0 +1,6 @@
+use "@sy/http": json
+
+route GET "/api/hello":
+  reply json:
+    message: "Hello from Your Pitaji"
+    ok: true

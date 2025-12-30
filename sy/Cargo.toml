@@ -1,0 +1,10 @@
+[package]
+name = "sy"
+version = "2.0.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+syc = { path = "../syc" }
+syrt = { path = "../syrt" }
+sysinfo = "0.30"

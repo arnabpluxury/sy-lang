@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Fragment>
+        <DirectoryRef Id="LIBFOLDER">
+            <Directory Id="dirE0E7F76087F668C811C77BD5B284EEFD" Name="@sy">
+                <Directory Id="dirC03CBA0383B76B1ADDD86CE2D41BA9C4" Name="http">
+                    <Component Id="cmp6CF65A6070EAD8F5F89884299C197ADE" Guid="E2F1B8BE-4A21-492B-929B-6ACF916F23F7">
+                        <File Id="fil450A695588DAC6C7E954F90C795E0039" KeyPath="yes" Source="$(var.StdlibRoot)\@sy\http\latest" />
+                    </Component>
+                    <Directory Id="dir26B096C59C4FCE2F0CB378F8E7BD5689" Name="1.0.0">
+                        <Component Id="cmp55E0A64B4C54C23247E54DD8EBD0E076" Guid="C048D68A-73D8-457F-93F0-FB20C300E3E8">
+                            <File Id="fil06EEB080BD3B704D9C55B51162F6D32E" KeyPath="yes" Source="$(var.StdlibRoot)\@sy\http\1.0.0\module.json" />
+                        </Component>
+                    </Directory>
+                </Directory>
+                <Directory Id="dirC8BE2B5E3F6B8736E518870FB64A2393" Name="web">
+                    <Component Id="cmp813A7E7125DD085B19216D130884904E" Guid="A235775C-EE82-4F24-8880-E4E20DC58EDA">
+                        <File Id="fil6C91100FDFFEED2BEBE1E2058EB481B5" KeyPath="yes" Source="$(var.StdlibRoot)\@sy\web\latest" />
+                    </Component>
+                    <Directory Id="dir49EFE21441DA476B3474C6A008C57C9C" Name="1.0.0">
+                        <Component Id="cmp3152A43CFF3B810D602A4045E8538340" Guid="CDB12B6F-4319-4DE7-8824-0ED43E24BF7C">
+                            <File Id="fil8EAAAB9992A08832B6924DE9E9BFC572" KeyPath="yes" Source="$(var.StdlibRoot)\@sy\web\1.0.0\module.json" />
+                        </Component>
+                    </Directory>
+                </Directory>
+            </Directory>
+        </DirectoryRef>
+    </Fragment>
+    <Fragment>
+        <ComponentGroup Id="cgStdlib">
+            <ComponentRef Id="cmp6CF65A6070EAD8F5F89884299C197ADE" />
+            <ComponentRef Id="cmp55E0A64B4C54C23247E54DD8EBD0E076" />
+            <ComponentRef Id="cmp813A7E7125DD085B19216D130884904E" />
+            <ComponentRef Id="cmp3152A43CFF3B810D602A4045E8538340" />
+        </ComponentGroup>
+    </Fragment>
+</Wix>

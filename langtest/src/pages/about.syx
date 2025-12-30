@@ -1,0 +1,19 @@
+use "@sy/web": Layout, Card, Button, Text, Badge, Link
+
+page About:
+  view:
+    Layout title="About" class="min-h-[70vh] flex flex-col items-center justify-center text-center":
+      Badge value="Sy-Lang starter"
+      Text class="text-5xl font-extrabold tracking-tight" value="Welcome to Sy-Lang"
+      Text class="mt-3 text-lg text-slate-300" value="This starter is designed to feel premium out of the box."
+
+      div class="mt-10 grid w-full max-w-3xl grid-cols-1 gap-6 md:grid-cols-2":
+        Card title="What you get":
+          Text class="text-slate-300" value="- Native runtime dev server"
+          Text class="text-slate-300" value="- Fast rebuild + auto restart"
+          Text class="text-slate-300" value="- Versioned stdlib modules"
+
+        Card title="Try these":
+          Button text="Home" href="/" class="bg-slate-800 hover:bg-slate-700"
+          Button text="API hello" href="/api/hello" class="bg-slate-800 hover:bg-slate-700"
+          Link text="Back" href="/"
