@@ -1,4 +1,4 @@
-# Sy-Lang Roadmap (v2.x)
+# Sy-Lang Upcoming Update Roadmap (v1.1)
 
 ## CLI / Developer Experience
 - **HUD polish**: consistent box/grid alignment across build/dev, stable widths, clearer labels.
